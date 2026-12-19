@@ -1,0 +1,5 @@
+/target
+*.log
+/.idea
+json_file.cfg
+/Barcode-Leser.app

@@ -1,0 +1,43 @@
+[package]
+name = "barcode_rust"
+version = "2.100.0"
+edition = "2024"
+description = "Barcode-Leser: liest GS1-Barcodes (GTIN, Ablaufdatum, Seriennummer) und sucht Referenznummern in der EP_ARTIKEL-json-Datei"
+authors = ["steffen"]
+publish = false
+build = "build.rs"
+
+[lib]
+name = "barcode_rust"
+path = "src/lib.rs"
+
+[[bin]]
+name = "barcode"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.37"
+rfd = "0.18"
+serde_json = { version = "1", features = ["preserve_order"] }
+log = "0.4"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[dev-dependencies]
+# nur für `cargo run --example make_icon` (zeichnet assets/icon.png und assets/icon.ico neu)
+image = { version = "0.25", default-features = false, features = ["png", "ico"] }
+
+[build-dependencies]
+# bettet assets/icon.ico als Programmsymbol in barcode.exe ein (nur beim Bauen für Windows)
+winresource = "0.1"
+
+[package.metadata.winresource]
+ProductName = "Barcode-Leser"
+FileDescription = "Barcode-Leser"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+# Die Artikeldatei ist groß; auch im Debug-Build sollen JSON und Index schnell sein.
+[profile.dev.package."*"]
+opt-level = 2
